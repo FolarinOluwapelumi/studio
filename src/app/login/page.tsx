@@ -43,6 +43,7 @@ export default function LoginPage() {
       });
       router.push("/dashboard");
     } catch (error) {
+      console.error("Login Error:", error);
       toast({
         variant: "destructive",
         title: "Login Failed",
@@ -65,6 +66,7 @@ export default function LoginPage() {
       });
       router.push("/dashboard");
     } catch (error) {
+       console.error("Google Login Error:", error);
        toast({
         variant: "destructive",
         title: "Login Failed",
@@ -125,7 +127,7 @@ export default function LoginPage() {
                   ) : null}
                   Login
                 </Button>
-                <Button variant="outline" className="w-full" onClick={handleGoogleLogin} disabled={loading}>
+                <Button variant="outline" className="w-full" type="button" onClick={handleGoogleLogin} disabled={loading}>
                    {loading ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : null}

@@ -60,6 +60,7 @@ export default function SignupPage() {
       });
       router.push("/dashboard");
     } catch (error) {
+      console.error("Signup Error:", error);
       toast({
         variant: "destructive",
         title: "Sign Up Failed",
@@ -82,6 +83,7 @@ export default function SignupPage() {
       });
       router.push("/dashboard");
     } catch (error) {
+      console.error("Google Signup Error:", error);
       toast({
         variant: "destructive",
         title: "Sign Up Failed",
@@ -135,6 +137,7 @@ export default function SignupPage() {
                   <Input
                     id="password"
                     type="password"
+                    required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
