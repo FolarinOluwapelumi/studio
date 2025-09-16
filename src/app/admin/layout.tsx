@@ -42,24 +42,24 @@ const adminNavItems = [
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-screen w-full flex-col">
-      <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b bg-background/95 px-6 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="flex items-center gap-2">
-          <SidebarTrigger />
-          <Link href="/" className="flex items-center gap-2">
-            <Ticket className="h-8 w-8 text-primary" />
-            <span className="font-headline text-2xl font-bold text-primary">
-              Chillers Hub
-            </span>
-          </Link>
-        </div>
-        <h1 className="font-headline text-2xl font-bold">Admin Dashboard</h1>
-        <Button variant="ghost" size="icon">
-          <Bell />
-        </Button>
-      </header>
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarProvider>
+    <SidebarProvider>
+      <div className="flex h-screen w-full flex-col">
+        <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b bg-background/95 px-6 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <div className="flex items-center gap-2">
+            <SidebarTrigger />
+            <Link href="/" className="flex items-center gap-2">
+              <Ticket className="h-8 w-8 text-primary" />
+              <span className="font-headline text-2xl font-bold text-primary">
+                Chillers Hub
+              </span>
+            </Link>
+          </div>
+          <h1 className="font-headline text-2xl font-bold">Admin Dashboard</h1>
+          <Button variant="ghost" size="icon">
+            <Bell />
+          </Button>
+        </header>
+        <div className="flex flex-1 overflow-hidden">
           <Sidebar>
             <SidebarHeader>
               <div className="flex items-center gap-2">
@@ -132,8 +132,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               {children}
             </main>
           </SidebarInset>
-        </SidebarProvider>
+        </div>
       </div>
-    </div>
+    </SidebarProvider>
   );
 }
