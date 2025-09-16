@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Ticket } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ const mainNavLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/community", label: "Community" },
+  { href: "/faq", label: "FAQ" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/admin", label: "Admin" },
 ];
