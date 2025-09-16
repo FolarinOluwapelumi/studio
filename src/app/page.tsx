@@ -104,12 +104,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Reviews Section */}
-        <section className="bg-muted/40 py-16 sm:py-24">
-          <div className="container mx-auto px-4">
-            <ReviewList />
-          </div>
-        </section>
       </div>
       <Footer />
     </>

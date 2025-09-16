@@ -8,6 +8,9 @@ import ReviewForm from "@/components/reviews/ReviewForm";
 import { Separator } from "@/components/ui/separator";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
   return services.map((service) => ({
@@ -58,9 +61,20 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
               <Separator className="my-12" />
 
               {/* Reviews Section */}
-              <div className="space-y-12">
+              <div className="space-y-8">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-headline text-3xl font-bold text-primary">Guest Reviews</h2>
+                    <Button asChild variant="outline">
+                      <Link href="/community">
+                        View All Reviews <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </div>
+                  <p className="mt-2 text-muted-foreground">See what others thought about this service.</p>
+                </div>
+
                 <ReviewList />
-                <ReviewForm />
               </div>
             </div>
 
