@@ -33,7 +33,7 @@ import {
   YAxis,
   Tooltip,
 } from "recharts";
-import { ChartTooltipContent } from "@/components/ui/chart";
+import { ChartTooltipContent, ChartContainer, type ChartConfig } from "@/components/ui/chart";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -52,6 +52,14 @@ const spendingData = [
   { month: "May", total: Math.floor(Math.random() * 500) + 100 },
   { month: "Jun", total: Math.floor(Math.random() * 500) + 100 },
 ];
+
+const chartConfig = {
+  total: {
+    label: "Total",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
+
 
 const upcomingBookings = [
   { service: "Premium Accommodation", date: "2023-11-15", status: "Confirmed" },
@@ -90,9 +98,9 @@ export default function DashboardPage() {
             <CardTitle>Spending Overview</CardTitle>
             <CardDescription>Your spending over the last 6 months.</CardDescription>
           </CardHeader>
-          <CardContent className="h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={spendingData}>
+          <CardContent>
+            <ChartContainer config={chartConfig} className="h-[300px] w-full">
+              <BarChart data={spendingData} accessibilityLayer>
                 <XAxis
                   dataKey="month"
                   stroke="#888888"
@@ -111,9 +119,9 @@ export default function DashboardPage() {
                   cursor={{ fill: 'hsla(var(--muted))' }}
                   content={<ChartTooltipContent />}
                 />
-                <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="total" fill="var(--color-total)" radius={[4, 4, 0, 0]} />
               </BarChart>
-            </ResponsiveContainer>
+            </ChartContainer>
           </CardContent>
         </Card>
 
