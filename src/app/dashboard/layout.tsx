@@ -16,12 +16,12 @@ import {
   HelpCircle,
   LayoutDashboard,
   Search,
+  Loader2,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import {
   SidebarProvider,
   Sidebar,
-  SidebarHeader,
   SidebarContent,
   SidebarTrigger,
   SidebarMenu,
@@ -29,6 +29,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarInset,
+  SidebarHeader,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -42,6 +43,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
+import React from 'react';
 
 
 const userNavItems = [
@@ -60,11 +62,25 @@ const helpAndSupportItems = [
 ];
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
-    const { user, logout } = useAuth();
+    const { user, loading, logout } = useAuth();
     const router = useRouter();
 
+    React.useEffect(() => {
+        if (!loading && !user) {
+            router.push('/login');
+        }
+    }, [user, loading, router]);
+
+
+    if (loading) {
+        return (
+            <div className="flex h-screen w-full items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+        )
+    }
+
     if (!user) {
-        router.push('/login');
         return null;
     }
 
