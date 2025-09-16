@@ -8,7 +8,7 @@ import {
   LayoutGrid,
   BarChart3,
   Star,
-} from 'lucide-radix';
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import {
   SidebarProvider,

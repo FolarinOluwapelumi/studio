@@ -28,7 +28,7 @@ export default function Home() {
           <h1 className="font-headline text-5xl font-bold md:text-7xl">
             Experience Unmatched Luxury
           </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl">
+          <p className="font-body mt-4 max-w-2xl text-lg md:text-xl">
             Welcome to Chillers Hub, your gateway to premium hospitality and
             entertainment.
           </p>
