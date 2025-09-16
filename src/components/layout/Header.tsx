@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Ticket } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DialogTitle } from "@radix-ui/react-dialog";
 
 const mainNavLinks = [
   { href: "/", label: "Home" },
@@ -67,6 +68,7 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
+              <DialogTitle className="sr-only">Mobile Menu</DialogTitle>
               <nav className="mt-8 flex flex-col gap-6">
                 {mainNavLinks.map((link) => (
                   <Link
