@@ -13,9 +13,9 @@ const mockUser = {
  * In a real application, this would interact with a real authentication service (e.g., Firebase Auth).
  */
 export function useAuth() {
-  // By default, we'll assume the user is logged in for development purposes.
   // To test the logged-out state, you can change the initial state to null.
-  const [user, setUser] = useState<typeof mockUser | null>(mockUser);
+  // To test the logged-in state, set the initial state to mockUser.
+  const [user, setUser] = useState<typeof mockUser | null>(null);
   const [loading, setLoading] = useState(false);
 
   const login = () => {
@@ -33,6 +33,13 @@ export function useAuth() {
       setLoading(false);
     }, 500);
   };
+
+  // To simulate a real-world scenario, you might want to uncomment this
+  // to automatically log the user in for development.
+  // React.useEffect(() => {
+  //   login();
+  // }, []);
+
 
   return { user, loading, login, logout };
 }

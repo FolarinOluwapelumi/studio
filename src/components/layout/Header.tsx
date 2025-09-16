@@ -16,24 +16,24 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Input } from "../ui/input";
 
 
 const publicNavLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },
-  { href: "#", label: "Offers" },
+  { href: "/community", label: "Community" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 const authenticatedNavLinks = [
-  { href: "/dashboard/bookings", label: "My Bookings" },
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/services", label: "Stay" },
+  { href: "/dashboard/bookings", label: "My Bookings" },
+  { href: "/services", label: "Services" },
 ];
 
 const AuthButtons = () => (
-  <div className="flex items-center gap-2">
+  <div className="hidden md:flex items-center gap-2">
     <Button variant="outline" asChild>
       <Link href="/login">Login</Link>
     </Button>
@@ -42,6 +42,22 @@ const AuthButtons = () => (
     </Button>
   </div>
 );
+
+const MobileAuthButtons = () => (
+    <div className="flex flex-col gap-2 mt-4">
+      <SheetClose asChild>
+        <Button variant="outline" asChild className="w-full">
+          <Link href="/login">Login</Link>
+        </Button>
+      </SheetClose>
+      <SheetClose asChild>
+        <Button asChild className="w-full">
+          <Link href="/signup">Sign Up</Link>
+        </Button>
+      </SheetClose>
+    </div>
+  );
+
 
 const UserProfileDropdown = ({ onLogout }: { onLogout: () => void }) => (
     <DropdownMenu>
@@ -124,6 +140,9 @@ export default function Header() {
   if (pathname.startsWith('/admin')) {
       return null;
   }
+  if (pathname.startsWith('/dashboard')) {
+      return null;
+  }
 
   const handleLogout = () => {
     logout();
@@ -157,12 +176,14 @@ export default function Header() {
         
         <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon"><Search /></Button>
-            {loading ? null : user ? (
-                <>
-                    <Link href="/dashboard/favorites"><Button variant="ghost" size="icon"><Heart /></Button></Link>
-                    <UserProfileDropdown onLogout={handleLogout} />
-                </>
-            ) : <AuthButtons />}
+            <div className="hidden md:flex">
+                {loading ? null : user ? (
+                    <>
+                        <Link href="/dashboard/favorites"><Button variant="ghost" size="icon"><Heart /></Button></Link>
+                        <UserProfileDropdown onLogout={handleLogout} />
+                    </>
+                ) : <AuthButtons />}
+            </div>
         </div>
 
 
@@ -177,12 +198,14 @@ export default function Header() {
             <SheetContent side="right" className="w-full">
                <SheetHeader>
                 <SheetTitle>
-                    <Link href="/" className="flex items-center gap-2">
-                    <Ticket className="h-8 w-8 text-primary" />
-                    <span className="font-headline text-2xl font-bold text-primary">
-                        Chillers Hub
-                    </span>
-                    </Link>
+                    <SheetClose asChild>
+                        <Link href="/" className="flex items-center gap-2">
+                            <Ticket className="h-8 w-8 text-primary" />
+                            <span className="font-headline text-2xl font-bold text-primary">
+                                Chillers Hub
+                            </span>
+                        </Link>
+                    </SheetClose>
                 </SheetTitle>
                 </SheetHeader>
               <nav className="mt-8 flex flex-col gap-6">
@@ -213,7 +236,9 @@ export default function Header() {
                  )}
               </nav>
               <div className="mt-auto pt-8">
-                {loading ? null : user ? <UserProfileDropdown onLogout={handleLogout} /> : <AuthButtons />}
+                {loading ? null : user ? (
+                     <Button variant="outline" className="w-full" onClick={handleLogout}>Log Out</Button>
+                ) : <MobileAuthButtons />}
               </div>
             </SheetContent>
           </Sheet>
