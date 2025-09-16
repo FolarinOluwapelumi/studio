@@ -1,3 +1,6 @@
+
+"use client"
+
 import Link from 'next/link';
 import {
   Bell,
@@ -11,6 +14,8 @@ import {
   MessageSquare,
   Gift,
   HelpCircle,
+  LayoutDashboard,
+  Search,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import {
@@ -35,14 +40,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
+
 
 const userNavItems = [
-  { href: '/dashboard', label: 'Overview', icon: Home },
+  { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { href: '/dashboard/bookings', label: 'My Bookings', icon: Ticket },
   { href: '/dashboard/profile', label: 'My Profile', icon: User },
   { href: '/dashboard/favorites', label: 'Favorites', icon: Heart },
   { href: '/dashboard/messages', label: 'Messages', icon: MessageSquare },
   { href: '/dashboard/payments', label: 'Payment Methods', icon: CreditCard },
+  { href: '/services', label: 'Browse Services', icon: Search },
 ];
 
 const helpAndSupportItems = [
@@ -51,6 +60,14 @@ const helpAndSupportItems = [
 ];
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
+    const { user, logout } = useAuth();
+    const router = useRouter();
+
+    if (!user) {
+        router.push('/login');
+        return null;
+    }
+
   return (
     <SidebarProvider>
       <div className="flex h-screen w-full flex-col">
@@ -65,7 +82,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             </Link>
           </div>
           <h1 className="font-headline text-2xl font-bold">
-            Welcome, Jane!
+            Welcome, {user?.displayName || "User"}!
           </h1>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon">
@@ -76,19 +93,19 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-8 w-8">
                     <AvatarImage
-                      src="https://picsum.photos/seed/user-avatar/100/100"
+                      src={user?.photoURL || "https://picsum.photos/seed/user-avatar/100/100"}
                       alt="User avatar"
                     />
-                    <AvatarFallback>U</AvatarFallback>
+                    <AvatarFallback>{user?.displayName?.charAt(0) || "U"}</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">Jane Doe</p>
+                    <p className="text-sm font-medium leading-none">{user?.displayName}</p>
                     <p className="text-xs leading-none text-muted-foreground">
-                      jane.doe@email.com
+                      {user?.email}
                     </p>
                   </div>
                 </DropdownMenuLabel>
@@ -124,8 +141,14 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     <span>Support / Help Center</span>
                   </Link>
                 </DropdownMenuItem>
+                 <DropdownMenuItem asChild>
+                  <Link href="/">
+                    <Home className="mr-2 h-4 w-4" />
+                    <span>Back to Site</span>
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Log out</span>
                 </DropdownMenuItem>

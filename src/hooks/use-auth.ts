@@ -1,45 +1,30 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { onAuthStateChanged, signOut, User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { useRouter } from "next/navigation";
 
-// Mock user object
-const mockUser = {
-  name: "Jane Doe",
-  email: "jane.doe@email.com",
-};
-
-/**
- * Mock authentication hook for development.
- * In a real application, this would interact with a real authentication service (e.g., Firebase Auth).
- */
 export function useAuth() {
-  // To test the logged-out state, you can change the initial state to null.
-  // To test the logged-in state, set the initial state to mockUser.
-  const [user, setUser] = useState<typeof mockUser | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
-  const login = () => {
-    setLoading(true);
-    setTimeout(() => {
-      setUser(mockUser);
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
       setLoading(false);
-    }, 500);
-  };
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const logout = () => {
-    setLoading(true);
-    setTimeout(() => {
-      setUser(null);
-      setLoading(false);
-    }, 500);
+    signOut(auth).then(() => {
+      router.push("/");
+    });
   };
 
-  // To simulate a real-world scenario, you might want to uncomment this
-  // to automatically log the user in for development.
-  // React.useEffect(() => {
-  //   login();
-  // }, []);
-
-
-  return { user, loading, login, logout };
+  return { user, loading, logout };
 }
