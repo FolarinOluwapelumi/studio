@@ -1,3 +1,6 @@
+
+"use client";
+
 import {
   Card,
   CardContent,
@@ -13,53 +16,125 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Star } from "lucide-react";
+import {
+  ArrowRight,
+  BookMarked,
+  Heart,
+  Hotel,
+  Star,
+  TrendingUp,
+} from "lucide-react";
+import {
+  Bar,
+  BarChart,
+  ResponsiveContainer,
+  XAxis,
+  YAxis,
+  Tooltip,
+} from "recharts";
+import { ChartTooltipContent } from "@/components/ui/chart";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+const kpiData = [
+  { title: "Total Bookings", value: "12", icon: BookMarked },
+  { title: "Favorites", value: "3", icon: Heart },
+  { title: "Upcoming Stays", value: "2", icon: Hotel },
+  { title: "Loyalty Points", value: "1,200", icon: Star },
+];
+
+const spendingData = [
+  { month: "Jan", total: Math.floor(Math.random() * 500) + 100 },
+  { month: "Feb", total: Math.floor(Math.random() * 500) + 100 },
+  { month: "Mar", total: Math.floor(Math.random() * 500) + 100 },
+  { month: "Apr", total: Math.floor(Math.random() * 500) + 100 },
+  { month: "May", total: Math.floor(Math.random() * 500) + 100 },
+  { month: "Jun", total: Math.floor(Math.random() * 500) + 100 },
+];
 
 const upcomingBookings = [
   { service: "Premium Accommodation", date: "2023-11-15", status: "Confirmed" },
   { service: "Open Bar", date: "2023-11-16", status: "Confirmed" },
 ];
 
+const recentActivity = [
+    { type: "Booking", description: "Booked Premium Accommodation", time: "2 days ago" },
+    { type: "Favorite", description: "Added VR & Games Arcade to favorites", time: "4 days ago" },
+    { type: "Review", description: "Left a 5-star review for Open Bar", time: "1 week ago" },
+]
+
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {kpiData.map((kpi) => (
+          <Card key={kpi.title}>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">{kpi.title}</CardTitle>
+              <kpi.icon className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{kpi.value}</div>
+              <p className="text-xs text-muted-foreground">
+                +2 from last month
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Loyalty Status</CardTitle>
-            <CardDescription>
-              You are making great progress towards the next tier!
-            </CardDescription>
+            <CardTitle>Spending Overview</CardTitle>
+            <CardDescription>Your spending over the last 6 months.</CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="mb-4 flex items-center justify-between">
-              <span className="font-bold text-accent">Silver Tier</span>
-              <span className="font-bold text-primary">Gold Tier</span>
-            </div>
-            <Progress value={66} className="h-3" />
-            <p className="mt-2 text-sm text-muted-foreground">
-              You're 66% of the way to Gold Tier. Keep it up!
-            </p>
-            <div className="mt-4 flex items-center gap-2">
-                <Star className="h-5 w-5 text-yellow-400"/>
-                <span className="font-semibold">Available Awards: </span>
-                <span>10% off next booking</span>
-            </div>
+          <CardContent className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={spendingData}>
+                <XAxis
+                  dataKey="month"
+                  stroke="#888888"
+                  fontSize={12}
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <YAxis
+                  stroke="#888888"
+                  fontSize={12}
+                  tickLine={false}
+                  axisLine={false}
+                  tickFormatter={(value) => `$${value}`}
+                />
+                <Tooltip
+                  cursor={{ fill: 'hsla(var(--muted))' }}
+                  content={<ChartTooltipContent />}
+                />
+                <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
           </CardContent>
         </Card>
+
         <Card>
           <CardHeader>
-            <CardTitle>Spending Summary</CardTitle>
-            <CardDescription>Your spending in the last 30 days.</CardDescription>
+            <CardTitle>Recent Activity</CardTitle>
           </CardHeader>
-          <CardContent>
-            <p className="text-4xl font-bold">$1,250.75</p>
-            <p className="text-sm text-muted-foreground">
-              +15% from last month
-            </p>
+          <CardContent className="grid gap-4">
+            {recentActivity.map((activity, index) => (
+              <div key={index} className="flex items-center gap-4">
+                <div className="rounded-full bg-accent/10 p-2 text-accent">
+                  {activity.type === 'Booking' && <BookMarked className="h-5 w-5" />}
+                  {activity.type === 'Favorite' && <Heart className="h-5 w-5" />}
+                  {activity.type === 'Review' && <Star className="h-5 w-5" />}
+                </div>
+                <div className="flex-grow">
+                  <p className="text-sm font-medium">{activity.description}</p>
+                  <p className="text-xs text-muted-foreground">{activity.time}</p>
+                </div>
+              </div>
+            ))}
           </CardContent>
         </Card>
       </div>
@@ -73,7 +148,7 @@ export default function DashboardPage() {
             </CardDescription>
           </div>
           <Button variant="outline" size="sm" asChild>
-            <a href="/dashboard/bookings">View All <ArrowRight className="ml-2 h-4 w-4"/></a>
+            <Link href="/dashboard/bookings">View All <ArrowRight className="ml-2 h-4 w-4"/></Link>
           </Button>
         </CardHeader>
         <CardContent>
