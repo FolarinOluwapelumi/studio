@@ -7,6 +7,8 @@ import { services } from '@/lib/services';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import ReviewList from '@/components/reviews/ReviewList';
+import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
@@ -99,6 +101,13 @@ export default function Home() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* Reviews Section */}
+        <section className="bg-muted/40 py-16 sm:py-24">
+          <div className="container mx-auto px-4">
+            <ReviewList />
           </div>
         </section>
       </div>
