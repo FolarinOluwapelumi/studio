@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Luxurious hotel lobby with a modern design",
+      "imageUrl": "https://picsum.photos/seed/chillers-hero/1920/1080",
+      "imageHint": "luxury hotel"
+    },
+    {
+      "id": "open-bar",
+      "description": "A stylish and modern open bar with a variety of cocktails",
+      "imageUrl": "https://picsum.photos/seed/open-bar/600/400",
+      "imageHint": "cocktail bar"
+    },
+    {
+      "id": "swimming-pool",
+      "description": "A serene and beautiful swimming pool area at a resort",
+      "imageUrl": "https://picsum.photos/seed/swimming-pool/600/400",
+      "imageHint": "resort pool"
+    },
+    {
+      "id": "vr-arcade",
+      "description": "A person wearing a VR headset in a futuristic gaming arcade",
+      "imageUrl": "https://picsum.photos/seed/vr-arcade/600/400",
+      "imageHint": "vr gaming"
+    },
+    {
+      "id": "lounge-access",
+      "description": "An elegant and comfortable lounge area with plush seating",
+      "imageUrl": "https://picsum.photos/seed/lounge-access/600/400",
+      "imageHint": "luxury lounge"
+    },
+    {
+      "id": "premium-accommodation",
+      "description": "A luxurious and spacious hotel room with a beautiful view",
+      "imageUrl": "https://picsum.photos/seed/premium-accommodation/600/400",
+      "imageHint": "hotel room"
+    },
+    {
+      "id": "admin-dashboard-bg",
+      "description": "Abstract background for admin dashboard",
+      "imageUrl": "https://picsum.photos/seed/admin-bg/1200/800",
+      "imageHint": "abstract data"
+    }
+  ]
 }
