@@ -21,15 +21,15 @@ import { Input } from "../ui/input";
 
 const publicNavLinks = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Experiences" },
-  { href: "/community", label: "Community" },
-  { href: "/faq", label: "Support" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About Us" },
+  { href: "#", label: "Offers" },
 ];
 
 const authenticatedNavLinks = [
-  { href: "/services", label: "Stays" },
-  { href: "/services", label: "Experiences" },
-  { href: "#", label: "Offers" },
+  { href: "/dashboard/bookings", label: "My Bookings" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/services", label: "Stay" },
 ];
 
 const AuthButtons = () => (
@@ -72,7 +72,7 @@ const UserProfileDropdown = ({ onLogout }: { onLogout: () => void }) => (
          <DropdownMenuItem asChild>
           <Link href="/dashboard">
             <User className="mr-2 h-4 w-4" />
-            <span>Account Settings</span>
+            <span>Dashboard</span>
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
@@ -121,7 +121,7 @@ export default function Header() {
 
   const navLinks = user ? authenticatedNavLinks : publicNavLinks;
   
-  if (pathname.startsWith('/admin') || pathname.startsWith('/dashboard')) {
+  if (pathname.startsWith('/admin')) {
       return null;
   }
 
@@ -155,13 +155,11 @@ export default function Header() {
           ))}
         </nav>
         
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon"><Search /></Button>
             {loading ? null : user ? (
                 <>
-                    <Button variant="ghost" size="icon"><Search /></Button>
-                    <Link href="/dashboard/bookings"><Button variant="ghost">My Bookings</Button></Link>
                     <Link href="/dashboard/favorites"><Button variant="ghost" size="icon"><Heart /></Button></Link>
-                    <Link href="/dashboard/messages"><Button variant="ghost" size="icon"><MessageSquare /></Button></Link>
                     <UserProfileDropdown onLogout={handleLogout} />
                 </>
             ) : <AuthButtons />}
@@ -205,9 +203,6 @@ export default function Header() {
                 ))}
                  {user && (
                     <>
-                        <SheetClose asChild>
-                            <Link href="/dashboard/bookings" className="text-lg font-medium text-muted-foreground transition-colors hover:text-primary">My Bookings</Link>
-                        </SheetClose>
                         <SheetClose asChild>
                             <Link href="/dashboard/favorites" className="text-lg font-medium text-muted-foreground transition-colors hover:text-primary">Favorites</Link>
                         </SheetClose>
